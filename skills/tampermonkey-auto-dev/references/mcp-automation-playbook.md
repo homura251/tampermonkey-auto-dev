@@ -2,9 +2,9 @@
 
 ## Preferred tool path
 
-1. Use Playwright MCP for core validation loop.
-2. Use Chrome DevTools MCP for deep diagnostics.
-3. Return to Playwright MCP for final pass.
+1. Use Chrome DevTools MCP as the primary tool for validation and diagnostics.
+2. Fall back to Playwright MCP when Chrome DevTools MCP is unavailable.
+3. Return to Chrome DevTools MCP for final verification pass.
 
 ## End-to-end loop
 
@@ -16,20 +16,20 @@
 6. Assert DOM/URL/network side effects.
 7. Repeat across regression URLs.
 
-## Playwright MCP checklist
+## Chrome DevTools MCP checklist (primary)
+
+- Capture console errors for stack traces.
+- Inspect network requests and payloads for deep diagnostics.
+- Verify script side effects in live DOM.
+- Use performance trace only if script causes slowness.
+
+## Playwright MCP checklist (fallback)
 
 - Navigate: open the target URL.
 - Snapshot: inspect element refs before interaction.
 - Interact: click/type/select/press keys.
 - Evaluate: inject script and return structured assertion result.
 - Observe: collect console and network events when needed.
-
-## Chrome DevTools MCP checklist
-
-- Capture console errors for stack traces.
-- Inspect failed network requests and payloads.
-- Verify script side effects in live DOM.
-- Use performance trace only if script causes slowness.
 
 ## Assertion contract
 
