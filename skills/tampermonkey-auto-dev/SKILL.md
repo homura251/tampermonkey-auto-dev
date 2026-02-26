@@ -35,8 +35,9 @@ description: 全自动 Tampermonkey/Greasemonkey/userscript 开发与调试技�
 - 对 `*://*/*` 这类超宽匹配给出风险提示并尽量收窄。
 
 5. MCP 自动化验证（强制）
-- 优先使用 Chrome DevTools MCP 路径：控制台监控 -> 网络请求分析 -> 注入脚本 -> DOM 验证 -> 回归。
-- 若 Chrome DevTools MCP 不可用，降级到 Playwright MCP：导航 -> 采样 DOM -> 注入脚本 -> 断言结果 -> 回归。
+- 优先使用 Chrome DevTools MCP 进行调试：控制台监控 -> 网络请求分析 -> 注入脚本 -> DOM 诊断。
+- 使用 Playwright MCP 进行验证：导航 -> 采样 DOM -> 注入脚本 -> 断言结果 -> 回归。
+- 若 Chrome DevTools MCP 不可用，才全流程降级到 Playwright MCP。
 - 不允许声称“已验证”但未执行 MCP 实测。
 
 6. 回归与交付
@@ -49,9 +50,9 @@ description: 全自动 Tampermonkey/Greasemonkey/userscript 开发与调试技�
 - 使用控制台监控、网络请求分析、DOM 检查完成主链路验证。
 - 使用脚本 `scripts/make_inject_snippet.py` 将 `.user.js` 转为可注入片段，再用 MCP evaluate 执行。
 
-2. Playwright MCP 为降级路径
-- 在 Chrome DevTools MCP 不可用时启用：导航 -> 快照 -> 注入 -> 断言 -> 回归。
-- 完成后优先切回 Chrome DevTools MCP 复测结果。
+2. Playwright MCP 为验证路径
+- 在 Chrome DevTools MCP 调试完成后启用：导航 -> 快照 -> 注入 -> 断言 -> 回归。
+- 若 Chrome DevTools MCP 不可用，可直接使用 Playwright MCP 完成全流程验证。
 
 3. 自动化优先
 - 优先程序化触发页面行为（点击、输入、滚动、等待特定文本）。
