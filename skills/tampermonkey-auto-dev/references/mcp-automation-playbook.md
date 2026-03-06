@@ -22,6 +22,7 @@
 ## Chrome DevTools MCP checklist
 
 - Navigate/select the live tab and inspect the page before injecting.
+- Read `references/chrome-devtools-mcp-recipes.md` when you need concrete injection or assertion templates.
 - Use DOM snapshots or page evaluation to confirm whether nodes exist, moved, or render late.
 - Capture console errors for stack traces.
 - Inspect failed network requests and payloads.

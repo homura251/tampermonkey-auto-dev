@@ -33,9 +33,11 @@ description: 面向 Tampermonkey/Greasemonkey/userscript 的创建、修改、�
 
 5. 选择浏览器通道
 - 默认优先 Chrome DevTools MCP：更适合实时 DOM 检查、控制台异常、网络请求、脚本注入和 SPA 诊断。
+- 走 Chrome DevTools MCP 时，优先读取 `references/chrome-devtools-mcp-recipes.md` 中的注入、断言和切换模板。
 - 在高层交互更直接或 DevTools 操作成本更高时使用 Playwright MCP，例如稳定表单流、多步导航、键盘/上传类交互。
 - 任一通道出现卡住、元素抓不到、断言不稳定时，立即切换，不要强行坚持单一路径。
 - 使用 `scripts/make_inject_snippet.py` 将 `.user.js` 转为注入片段，再通过当前 MCP 的 evaluate 能力执行。
+- 需要减少上下文拼装时，优先用 `scripts/build_devtools_eval.py` 直接生成 Chrome DevTools `evaluate_script` 可执行函数。
 
 6. 执行自动化验证
 - 导航到目标页面，等待脚本所需状态，再采样 DOM 并注入脚本。
@@ -71,12 +73,19 @@ python scripts/validate_userscript.py output/userscripts/demo-auto-script.user.j
 python scripts/make_inject_snippet.py \
   --input output/userscripts/demo-auto-script.user.js \
   --output output/userscripts/demo-auto-script.inject.js
+
+# 4) 生成 Chrome DevTools evaluate_script 函数
+python scripts/build_devtools_eval.py \
+  --input output/userscripts/demo-auto-script.user.js \
+  --assert-file output/userscripts/demo-auto-script.assert.js \
+  --output output/userscripts/demo-auto-script.devtools-eval.js
 ```
 
 ## References
 
 - 元数据规范与权限策略：`references/userscript-metadata.md`
 - MCP 自动化闭环与断言模式：`references/mcp-automation-playbook.md`
+- Chrome DevTools MCP 注入/断言模板：`references/chrome-devtools-mcp-recipes.md`
 
 ## Deliverable Standard
 
