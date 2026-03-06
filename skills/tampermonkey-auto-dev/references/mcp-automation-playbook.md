@@ -1,35 +1,41 @@
 # MCP Automation Playbook
 
-## Preferred tool path
+## Tool routing
 
-1. Use Playwright MCP for core validation loop.
-2. Use Chrome DevTools MCP for deep diagnostics.
-3. Return to Playwright MCP for final pass.
+1. Start with Chrome DevTools MCP for most userscript debugging and validation.
+2. Use Playwright MCP when high-level page interaction is simpler there or DevTools becomes inefficient.
+3. Switch tools as soon as one path becomes flaky or cannot locate the needed element.
+4. Treat any executed MCP path with explicit assertions as valid verification; do not require a final Playwright-only pass.
 
 ## End-to-end loop
 
 1. Navigate to target page.
-2. Capture snapshot and locate stable selectors.
-3. Generate inject snippet from `.user.js`.
-4. Evaluate snippet in page context.
-5. Trigger user flow (click/type/scroll/wait).
-6. Assert DOM/URL/network side effects.
-7. Repeat across regression URLs.
-
-## Playwright MCP checklist
-
-- Navigate: open the target URL.
-- Snapshot: inspect element refs before interaction.
-- Interact: click/type/select/press keys.
-- Evaluate: inject script and return structured assertion result.
-- Observe: collect console and network events when needed.
+2. Wait for the page state that the script actually depends on.
+3. Capture snapshot and locate stable selectors.
+4. Generate inject snippet from `.user.js`.
+5. Evaluate snippet in page context.
+6. Trigger user flow (click/type/scroll/wait).
+7. Assert DOM/URL/network/storage side effects.
+8. If the run fails, inspect evidence in the current tool first, then switch tools if that is faster than pushing through.
+9. Repeat across regression URLs and state variants.
 
 ## Chrome DevTools MCP checklist
 
+- Navigate/select the live tab and inspect the page before injecting.
+- Use DOM snapshots or page evaluation to confirm whether nodes exist, moved, or render late.
 - Capture console errors for stack traces.
 - Inspect failed network requests and payloads.
 - Verify script side effects in live DOM.
+- Re-run targeted checks after fixes without discarding the entire session.
 - Use performance trace only if script causes slowness.
+
+## Playwright MCP checklist
+
+- Navigate when the flow is mostly linear and interactions are easy to script there.
+- Snapshot before interaction if refs may drift.
+- Interact with click/type/select/press/upload primitives.
+- Evaluate injected script or assertion code and return a structured result.
+- Collect console and network events when they help close the loop faster.
 
 ## Assertion contract
 
